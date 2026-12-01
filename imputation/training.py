@@ -1,32 +1,11 @@
-import numpy as np
-import pandas as pd
-import matplotlib.pyplot as plt
-import pandas
-import math
 import time
 
+import matplotlib.pyplot as plt
+import numpy as np
 import tensorflow as tf
-from keras.models import Sequential
-from keras.layers import Dense
-from keras.layers import LSTM
-from sklearn.preprocessing import MinMaxScaler
-from sklearn.metrics import mean_squared_error, mean_absolute_error
-import helper_functions as hf
 
-input_dim = 15
-time_step = 4
-
-kernel_size = 3
-conv_filters = 32
-encoder_lstm_units = 64
-conv_activation = 'elu'
-conv_initializer = 'he_normal'
-decoder_dense_units = 64
-decoder_output_activation = 'relu'
-decoder_dense_initializer = 'he_normal'
-padding = 'same'
-batch_size = 64
-learning_rate = 0.001
+from . import timeseries as hf
+from .model import input_dim, time_step, learning_rate
 
 np.random.seed(7)
 
@@ -125,8 +104,8 @@ def train_gan(generator, discriminator, train, test, batch_size, save_model):
                 print(real_example.shape)
                 print(real_example)
             
-            X_batch, Y_batch = hf.form_timeseries(batch, 4, input_dim)
-            X_real_example, Y_real_example = hf.form_timeseries(real_example, 4, input_dim)
+            X_batch, Y_batch = hf.form_timeseries(batch, time_step, input_dim)
+            X_real_example, Y_real_example = hf.form_timeseries(real_example, time_step, input_dim)
             
             # Debugging tools
             if comment_on == 1:
@@ -167,7 +146,7 @@ def train_gan(generator, discriminator, train, test, batch_size, save_model):
 #                 batch = np.random.choice(noise, batch_size, replace=False)
 
                 batch = test[np.random.choice(batch_size, size=batch_size, replace=False)]
-                X_batch, Y_batch = hf.form_timeseries(batch, 4, input_dim)
+                X_batch, Y_batch = hf.form_timeseries(batch, time_step, input_dim)
 
 
                 generator_imputation = generator(X_batch, training=True)
@@ -200,4 +179,3 @@ def train_gan(generator, discriminator, train, test, batch_size, save_model):
     plt.title("Loss report visualization")
     plt.legend()
     plt.show()
-    

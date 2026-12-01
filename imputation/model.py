@@ -1,15 +1,3 @@
-import numpy as np
-import pandas as pd
-import matplotlib.pyplot as plt
-import pandas
-import math
-import time
-
-import tensorflow as tf
-from keras.models import Sequential
-from keras.layers import Dense
-from keras.layers import LSTM
-
 # Most optimized input_dim so far
 input_dim = 15
 time_step = 4

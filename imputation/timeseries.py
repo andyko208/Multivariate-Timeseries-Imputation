@@ -1,18 +1,4 @@
 import numpy as np
-import pandas as pd
-import matplotlib.pyplot as plt
-import pandas
-import math
-import time
-
-import tensorflow as tf
-from keras.models import Sequential
-from keras.layers import Dense
-from keras.layers import LSTM
-from sklearn.preprocessing import MinMaxScaler
-from sklearn.metrics import mean_squared_error, mean_absolute_error
-
-np.random.seed(7)
 
 # Fills the missing values with normal distribution of mean/median and standard deviation
 def fill_with_random_norm(whole_df, channel_num, period, START, meanOrmed):
@@ -81,7 +67,7 @@ def get_result_df(predict_normalized, num_features):
 
     return np.array(whole_result)
 
-# Scale the oversize predicted values down to the original scale
+# Historical notebook adjustment using the true values inside the gap.
 def scale_down(df_real, filled_predicted_result, tSTART, period):
     real = np.array(df_real[df_real.columns[0]][tSTART:tSTART+period].values, dtype=float)
     pred = np.array(filled_predicted_result[tSTART:], dtype=float)
@@ -110,5 +96,3 @@ def scale_down(df_real, filled_predicted_result, tSTART, period):
     print(pred_subtracted.shape)
 
     return pred_subtracted
-
-
