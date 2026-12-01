@@ -1,22 +1,21 @@
-# Reconstructing missing sensor readings
+# Multivariate Timeseries Imputation
 
-When a truck sensor stops reporting, can the other sensors help fill the gap? This GAN experiment explored that question for Caterpillar equipment. This demo hides 500 readings from one of 15 synthetic channels and compares two saved generators with two simple ways to fill the gap.
+**Can neighboring sensors help recover a missing stretch of truck telemetry?**
 
-![Synthetic sensor readings before, during and after a shaded gap, with four estimates overlaid on the hidden signal](results/synthetic-gap.png)
+I used 15 sensor channels to compare how two GAN generators reconstructed gaps of 500 consecutive readings.
 
-On this synthetic gap, straight-line interpolation had the lowest mean absolute error (0.531). The two generators scored 0.790 and 6.587 in the same signal units.
+**[View the full notebook](GAN_Imputation.ipynb)** · [Inspect the model](imputation/model.py)
 
-[Explore the demo](demo.ipynb) · [Inspect the model](imputation/model.py) · [Compare the scores](results/synthetic-scores.csv)
+## Reconstructing a low-variance gap
 
-### Run the example
+![Original readings and Generator 2 estimates across a 500-reading low-variance gap](results/low-variance-gap.png)
 
-From the repository root with Python 3.11:
+_Original sensor readings and Generator 2 estimates across the same 500 samples._
 
-```sh
-python3.11 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-jupyter notebook demo.ipynb
-```
+**10.311% normalized mean absolute error** · 85.22 sensor units of mean absolute error
 
-Run all cells to regenerate the plot and scores.
+### Explore the experiment
+
+The notebook includes training logs, plots from both generators, and a comparison on a high-variance gap.
+
+_Rerunning the data-loading cells requires the original telemetry and the project’s external `ParquetReader` module._
